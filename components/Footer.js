@@ -9,8 +9,10 @@ export default function Footer() {
         <div className="footer__row">
           <ul className="footer__links">
             <li><Link href="/shop">Shop</Link></li>
+            <li><Link href="/about">About</Link></li>
             <li><Link href="/faq">Shipping &amp; returns</Link></li>
             <li><Link href="/contact">Contact</Link></li>
+            <li><a href={site.social.facebook} target="_blank" rel="noopener noreferrer">Facebook</a></li>
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/terms">Terms</Link></li>
           </ul>

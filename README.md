@@ -9,6 +9,14 @@ Next.js storefront for five print-on-demand shirts. Customers pay through Stripe
 3. When the payment succeeds, Stripe calls `/api/webhooks/stripe`.
 4. The webhook creates the order in Printful (`lib/fulfillment.js`). Until Printful is set up, it only logs the order.
 
+## Where things live
+
+- `brand-assets/`: full-resolution source files (print files, original artwork, product photos, lifestyle photos, Facebook stories, banners, 3D concepts and the printer README). These are **not** deployed (see `.vercelignore`).
+- `public/`: web-sized copies the site uses. To rebuild them from `brand-assets/`, run `node scripts/prepare-assets.mjs`.
+- `lib/products.js`: shirts, prices and images. `lib/site.js`: brand name, Facebook link, shipping. `lib/about.js`: About page text.
+- Animations use GSAP (`lib/gsap.js`, `components/home/*`). Every animation is switched off for visitors who have reduced motion turned on.
+- 3D previews use Google's `<model-viewer>` (`components/ModelView.js`). The models only load when a visitor scrolls to them.
+
 ## Run locally
 
 ```bash

@@ -50,7 +50,7 @@ export default async function ProductPage({ params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <p className="crumbs"><Link href="/shop">Shop</Link> / {product.name}</p>
       <div className="pdp">
-        <Gallery images={product.images} name={`${product.name} tee`} />
+        <Gallery images={product.images} model={product.model} name={`${product.name} tee`} />
         <div className="pdp__info">
           <div>
             <h1 className="pdp__title">{product.name}</h1>

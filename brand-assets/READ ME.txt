@@ -1,0 +1,17 @@
+FIVE-SHIRT CREATIVE PACK
+
+01 Print Files: transparent PNGs on a 3600 x 4800 canvas at 300 DPI, sRGB. Artwork has been scaled to 65% of the previous canvas-relative width and height. Visible artwork measures approximately 7.6-7.8 inches wide by 10.2-10.4 inches high at 300 DPI. The full transparent canvas is 12 x 16 inches; tell your printer the intended actual art dimensions and upper-chest position. Ask them not to auto-enlarge to fill the canvas. Check a physical proof and confirm dimensions, white underbase on dark shirts, method and acceptable file format with your printer. Upscaling cannot add original detail; these files were enlarged from 2480 x 3312 original artwork.
+
+02 Original Artwork: original native transparent assets, preserved for reference or adjustments.
+
+03 Product Photos and 04 Lifestyle: AI-generated mockups for website use, 3200 x 4000 (upsampled from 2560 x 3200). They show approximate scale, folds and illustrations; small details may differ from the actual print files. Use the transparent print file as the source of truth. Check text and artwork before publishing.
+
+05 Facebook Stories: 2160 x 3840 vertical images. Keep app interface and text overlays clear of the shirt design.
+
+06 Website Banners: 3840 x 2160 horizontal image compositions.
+
+07 3D Concepts: AI-generated GLB files based on the small-print mockups. These are experimental visual concepts; inspect geometry, texture and lettering in your 3D viewer before use. The transparent print files are the production artwork.
+
+These assets do not include garment measurements or sticker die-cut files. Ask your print supplier for any required cutline, color profile and proof.
+
+Print preparation reference: https://help.printful.com/hc/en-us/articles/50264019148177-How-should-I-prepare-my-print-file-for-the-best-results
