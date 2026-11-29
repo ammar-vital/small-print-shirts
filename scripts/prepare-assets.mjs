@@ -15,7 +15,6 @@ const byNumber = (dir) =>
 
 fs.mkdirSync(path.join(OUT, "art"), { recursive: true });
 fs.mkdirSync(path.join(OUT, "stories"), { recursive: true });
-fs.mkdirSync(path.join(OUT, "models"), { recursive: true });
 
 // Transparent cut-out artwork -> WebP with alpha
 const art = byNumber("02 Original Artwork");
@@ -43,10 +42,5 @@ for (const [file, name] of [["01 - Character Collection.jpg", "characters"], ["0
     .toFile(path.join(OUT, "images", `banner-${name}.webp`));
 }
 
-// 3D models: copied as-is
-const models = byNumber("07 3D Concepts");
-for (const [n, file] of Object.entries(models)) {
-  fs.copyFileSync(path.join(SRC, "07 3D Concepts", file), path.join(OUT, "models", `${slugs[n - 1]}.glb`));
-}
 
 console.log("done");

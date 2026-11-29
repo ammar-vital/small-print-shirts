@@ -1,10 +1,12 @@
 import Link from "next/link";
+import Logo from "@/components/Logo";
 import { site } from "@/lib/site";
 
 export default function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
+        <div className="footer__brand"><Logo size={56} /></div>
         <p className="footer__statement">Evolved enough to wear a shirt.</p>
         <div className="footer__row">
           <ul className="footer__links">

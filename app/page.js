@@ -3,7 +3,6 @@ import Link from "next/link";
 import Hero from "@/components/home/Hero";
 import Lineup from "@/components/home/Lineup";
 import Marquee from "@/components/home/Marquee";
-import Spin from "@/components/home/Spin";
 import Wild from "@/components/home/Wild";
 import ProductCard from "@/components/ProductCard";
 import { products } from "@/lib/products";
@@ -16,7 +15,6 @@ export default function Home() {
       <Marquee />
       <Lineup />
       <Wild />
-      <Spin />
 
       <div className="wrap">
         <section className="teaser" data-reveal>

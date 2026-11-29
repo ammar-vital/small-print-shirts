@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import FacebookIcon from "@/components/FacebookIcon";
+import Logo from "@/components/Logo";
 import { useCart } from "@/lib/cart";
 import { site } from "@/lib/site";
 
@@ -10,7 +11,7 @@ export default function Header() {
   return (
     <header className="nav">
       <nav className="wrap nav__inner" aria-label="Main">
-        <Link href="/" className="nav__mark"><span className="nav__moon" aria-hidden="true" />{site.name}</Link>
+        <Link href="/" className="nav__mark" aria-label={`${site.name} home`}><Logo /></Link>
         <ul className="nav__links">
           <li><Link href="/shop">Shop</Link></li>
           <li className="nav__hide-sm"><Link href="/about">About</Link></li>
