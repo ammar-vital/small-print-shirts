@@ -1,0 +1,31 @@
+# Small Print: caveman tee store
+
+Next.js storefront for five print-on-demand shirts. Customers pay through Stripe Checkout. Paid orders can then be sent to Printful for printing and shipping.
+
+## How an order flows
+
+1. The customer adds shirts to the cart. The cart is saved in their browser.
+2. **Check out** calls `/api/checkout`. The server looks up prices in `lib/products.js` and opens a Stripe Checkout page, which collects the card, shipping address and phone number.
+3. When the payment succeeds, Stripe calls `/api/webhooks/stripe`.
+4. The webhook creates the order in Printful (`lib/fulfillment.js`). Until Printful is set up, it only logs the order.
+
+## Run locally
+
+```bash
+npm install
+cp .env.example .env.local   # then fill in the keys
+npm run dev
+```
+
+## Go-live checklist
+
+- [ ] **Prices:** set `priceCents` and `SIZE_SURCHARGE` in `lib/products.js` after checking Printful's cost for each size.
+- [ ] **Shipping:** check the flat rate, free-shipping threshold and countries in `lib/site.js`.
+- [ ] **Stripe keys:** add `STRIPE_SECRET_KEY` in Vercel (test key first).
+- [ ] **Stripe webhook:** in the Stripe dashboard, add an endpoint at `https://<domain>/api/webhooks/stripe` for the `checkout.session.completed` and `checkout.session.async_payment_succeeded` events. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+- [ ] **Printful:** create a "Manual order platform / API" store and add the five shirts using the files in `01 Print Files`. Paste each size's sync variant id into `lib/printful-variants.js`, then add `PRINTFUL_API_KEY`.
+- [ ] **Test order:** place a test order with Stripe test card `4242 4242 4242 4242` and confirm a draft order appears in Printful.
+- [ ] **Auto-confirm:** set `PRINTFUL_AUTO_CONFIRM=true` only once you trust the flow. Until then, orders arrive in Printful as drafts.
+- [ ] **Domain:** set `NEXT_PUBLIC_SITE_URL` to the real domain, and add `NEXT_PUBLIC_CONTACT_EMAIL`.
+- [ ] **Policies:** review the policy pages (`/faq`, `/privacy`, `/terms`). They are drafts.
+- [ ] **Vercel access:** turn off Deployment Protection so the public can see the site.

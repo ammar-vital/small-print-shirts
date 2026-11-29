@@ -1,0 +1,25 @@
+"use client";
+
+import Link from "next/link";
+import { useCart } from "@/lib/cart";
+import { site } from "@/lib/site";
+
+export default function Header() {
+  const { count, ready } = useCart();
+  return (
+    <header className="nav">
+      <nav className="wrap nav__inner" aria-label="Main">
+        <Link href="/" className="nav__mark">{site.name}</Link>
+        <ul className="nav__links">
+          <li><Link href="/shop">Shop</Link></li>
+          <li className="nav__hide-sm"><Link href="/faq">FAQ</Link></li>
+          <li>
+            <Link href="/cart" className="nav__cart" aria-label={`Cart, ${ready ? count : 0} items`}>
+              Cart <span className="nav__count">({ready ? count : 0})</span>
+            </Link>
+          </li>
+        </ul>
+      </nav>
+    </header>
+  );
+}
