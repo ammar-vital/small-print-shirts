@@ -11,6 +11,7 @@ Next.js storefront for five print-on-demand shirts. Customers pay through Stripe
 
 ## Where things live
 
+- `brand-assets/01 Print Files - Printful ready/`: **upload these to Printful.** They're the original print files with the near-invisible haze pixels removed and the artwork made fully solid, so dark shirts don't print a faint box. The colors, size and position are unchanged.
 - `brand-assets/`: full-resolution source files (print files, original artwork, product photos, lifestyle photos, Facebook stories, banners and the printer README). These are **not** deployed (see `.vercelignore`).
 - `public/`: web-sized copies the site uses. To rebuild them from `brand-assets/`, run `node scripts/prepare-assets.mjs`.
 - `lib/products.js`: shirts, prices and images. `lib/site.js`: brand name, Facebook link, shipping. `lib/about.js`: About page text.
