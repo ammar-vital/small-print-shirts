@@ -17,8 +17,8 @@ export default function Logo({ size = 34 }) {
     <span className="logo">
       <LogoMark size={size} />
       <span className="logo__word">
-        <span className="logo__top">Small</span>
-        <span className="logo__bottom">Print</span>
+        <span className="logo__top">Half Minute</span>
+        <span className="logo__bottom">Cinema</span>
       </span>
     </span>
   );

@@ -1,4 +1,4 @@
-# Small Print: caveman tee store
+# Half Minute Cinema: caveman tee store
 
 Next.js storefront for five print-on-demand shirts. Customers pay through Stripe Checkout. Paid orders can then be sent to Printful for printing and shipping.
 

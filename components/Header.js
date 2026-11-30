@@ -17,7 +17,7 @@ export default function Header() {
           <li className="nav__hide-sm"><Link href="/about">About</Link></li>
           <li className="nav__hide-sm"><Link href="/faq">FAQ</Link></li>
           <li className="nav__hide-sm">
-            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Small Print on Facebook" className="nav__icon">
+            <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on Facebook`} className="nav__icon">
               <FacebookIcon />
             </a>
           </li>
