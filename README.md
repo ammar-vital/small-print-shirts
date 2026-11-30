@@ -33,6 +33,6 @@ npm run dev
 - [ ] **Printful:** create a "Manual order platform / API" store and add the five shirts using the files in `01 Print Files`. Paste each size's sync variant id into `lib/printful-variants.js`, then add `PRINTFUL_API_KEY`.
 - [ ] **Test order:** place a test order with Stripe test card `4242 4242 4242 4242` and confirm a draft order appears in Printful.
 - [ ] **Auto-confirm:** set `PRINTFUL_AUTO_CONFIRM=true` only once you trust the flow. Until then, orders arrive in Printful as drafts.
-- [ ] **Domain:** set `NEXT_PUBLIC_SITE_URL` to the real domain, and add `NEXT_PUBLIC_CONTACT_EMAIL`.
+- [x] **Domain:** halfminutecinema.com is connected (Cloudflare DNS → Vercel, records set to "DNS only"). The contact email defaults to hello@halfminutecinema.com, which forwards via Cloudflare Email Routing.
 - [ ] **Policies:** review the policy pages (`/faq`, `/privacy`, `/terms`). They are drafts.
 - [ ] **Vercel access:** turn off Deployment Protection so the public can see the site.

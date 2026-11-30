@@ -18,7 +18,9 @@ export default function Footer() {
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/terms">Terms</Link></li>
           </ul>
-          <p>© {new Date().getFullYear()} {site.name}</p>
+          <p>
+            <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a> · © {new Date().getFullYear()} {site.name}
+          </p>
         </div>
       </div>
     </footer>
