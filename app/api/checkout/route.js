@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { SIZES, getProduct, unitPriceCents } from "@/lib/products";
 import { site } from "@/lib/site";
+import { deliveryDays, getCountry, shippingCents as shippingFor } from "@/lib/shipping";
 
 export const runtime = "nodejs";
 
@@ -36,9 +37,15 @@ export async function POST(req) {
     return Response.json({ error: "Your cart is empty." }, { status: 400 });
   }
 
+  const country = getCountry(body?.country);
+  if (!country) {
+    return Response.json({ error: "Please choose a shipping country we deliver to." }, { status: 400 });
+  }
+
   const origin = (process.env.NEXT_PUBLIC_SITE_URL || req.headers.get("origin") || new URL(req.url).origin).replace(/\/$/, "");
-  const subtotal = lines.reduce((n, l) => n + l.unit * l.qty, 0);
-  const shippingCents = subtotal >= site.shipping.freeOverCents ? 0 : site.shipping.standardCents;
+  const shirts = lines.reduce((n, l) => n + l.qty, 0);
+  const shippingCents = shippingFor(country.code, shirts);
+  const days = deliveryDays(country.code);
 
   const stripe = new Stripe(key);
   try {
@@ -56,16 +63,17 @@ export async function POST(req) {
           },
         },
       })),
-      shipping_address_collection: { allowed_countries: site.allowedCountries },
+      // Locked to the country picked in the cart, so the shipping price always matches the address.
+      shipping_address_collection: { allowed_countries: [country.code] },
       shipping_options: [
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            display_name: shippingCents === 0 ? "Free shipping" : site.shipping.label,
+            display_name: `${site.shipping.label} to ${country.name}`,
             fixed_amount: { amount: shippingCents, currency: site.currency },
             delivery_estimate: {
-              minimum: { unit: "business_day", value: site.shipping.minBusinessDays },
-              maximum: { unit: "business_day", value: site.shipping.maxBusinessDays },
+              minimum: { unit: "business_day", value: days.min },
+              maximum: { unit: "business_day", value: days.max },
             },
           },
         },

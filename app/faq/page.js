@@ -1,23 +1,23 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { formatMoney } from "@/lib/products";
+import { ZONES, PRODUCTION_DAYS } from "@/lib/shipping";
 
 export const metadata = { title: "Shipping, returns & FAQ" };
 
-const free = `$${site.shipping.freeOverCents / 100}`;
-const flat = `$${(site.shipping.standardCents / 100).toFixed(2)}`;
+const rate = (z) => `${formatMoney(ZONES[z].first)} (+${formatMoney(ZONES[z].extra)} per extra shirt)`;
 
 const faqs = [
   {
     q: "How long until my shirt arrives?",
-    a: `Each shirt is printed after you order it, which usually takes a few business days. Shipping then takes about ${site.shipping.minBusinessDays}–${site.shipping.maxBusinessDays} business days depending on where you are. You'll get a tracking link by email once it ships.`,
+    a: `Each shirt is printed after you order it, which takes about ${PRODUCTION_DAYS.min}–${PRODUCTION_DAYS.max} business days. Shipping then takes about ${ZONES.GB.minDays}–${ZONES.EU.maxDays} business days depending on where you are. You'll get a tracking link by email once it ships.`,
   },
   {
     q: "How much is shipping?",
-    a: `${flat} flat rate, or free on orders over ${free}. You'll see the exact amount before you pay.`,
+    a: `It depends on where you are: US ${rate("US")}, Canada ${rate("CA")}, UK ${rate("GB")}, EU ${rate("EU")}, Australia ${rate("AU")}, Switzerland and Norway ${rate("CH_NO")}, Türkiye ${rate("TR")}. Your cart shows the exact amount before you pay.`,
   },
   {
     q: "Where do you ship?",
-    a: "The US, Canada, the UK, Australia, New Zealand and much of Europe. If your country isn't listed at checkout, we can't ship there yet.",
+    a: "The US, Canada, Australia, the UK, every EU country, Switzerland, Norway and Türkiye. Orders to Switzerland, Norway and Türkiye may owe local import tax or duties on delivery. If your country isn't in the list in your cart, we can't ship there yet.",
   },
   {
     q: "What if my shirt arrives damaged or misprinted?",

@@ -5,8 +5,8 @@ import Lineup from "@/components/home/Lineup";
 import Marquee from "@/components/home/Marquee";
 import Wild from "@/components/home/Wild";
 import ProductCard from "@/components/ProductCard";
-import { products } from "@/lib/products";
-import { site } from "@/lib/site";
+import { formatMoney, products } from "@/lib/products";
+import { SHIPPING_FROM_CENTS } from "@/lib/shipping";
 
 export default function Home() {
   return (
@@ -30,7 +30,7 @@ export default function Home() {
 
         <div className="cat-head" data-reveal>
           <h2>Grab one</h2>
-          <p>{products.length} designs · Unisex · S–3XL · Free shipping over ${site.shipping.freeOverCents / 100}</p>
+          <p>{products.length} designs · Unisex · S–3XL · Shipping from {formatMoney(SHIPPING_FROM_CENTS)}</p>
         </div>
         <section className="grid" aria-label="All shirts">
           {products.map((p) => <ProductCard key={p.slug} product={p} />)}

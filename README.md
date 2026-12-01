@@ -28,10 +28,10 @@ npm run dev
 ## Go-live checklist
 
 - [ ] **Prices:** set `priceCents` and `SIZE_SURCHARGE` in `lib/products.js` after checking Printful's cost for each size.
-- [ ] **Shipping:** check the flat rate, free-shipping threshold and countries in `lib/site.js`.
+- [x] **Shipping:** prices and countries in `lib/shipping.js` match Printful's standard rates (US, Canada, Australia, UK, EU, Switzerland, Norway, Türkiye).
 - [ ] **Stripe keys:** add `STRIPE_SECRET_KEY` in Vercel (test key first).
 - [ ] **Stripe webhook:** in the Stripe dashboard, add an endpoint at `https://<domain>/api/webhooks/stripe` for the `checkout.session.completed` and `checkout.session.async_payment_succeeded` events. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
-- [ ] **Printful:** create a "Manual order platform / API" store and add the five shirts using the files in `01 Print Files`. Paste each size's sync variant id into `lib/printful-variants.js`, then add `PRINTFUL_API_KEY`.
+- [x] **Printful:** store connected, all sizes mapped in `lib/printful-variants.js`, `PRINTFUL_API_KEY` set in Vercel.
 - [ ] **Test order:** place a test order with Stripe test card `4242 4242 4242 4242` and confirm a draft order appears in Printful.
 - [ ] **Auto-confirm:** set `PRINTFUL_AUTO_CONFIRM=true` only once you trust the flow. Until then, orders arrive in Printful as drafts.
 - [x] **Domain:** halfminutecinema.com is connected (Cloudflare DNS → Vercel, records set to "DNS only"). The contact email defaults to hello@halfminutecinema.com, which forwards via Cloudflare Email Routing.

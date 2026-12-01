@@ -62,7 +62,7 @@ export default async function ProductPage({ params }) {
             <li>{product.color} tee, unisex fit</li>
             <li>Chest print, about 7.7 × 10.3 in</li>
             <li>Printed when you order, then shipped</li>
-            <li>Free shipping over ${site.shipping.freeOverCents / 100} · <Link href="/faq" className="link">Shipping &amp; returns</Link></li>
+            <li>Ships to the US, Canada, Australia, UK &amp; Europe · <Link href="/faq" className="link">Shipping &amp; returns</Link></li>
           </ul>
         </div>
       </div>

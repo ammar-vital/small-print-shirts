@@ -2,15 +2,29 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useCart } from "@/lib/cart";
 import { formatMoney } from "@/lib/products";
 import { site } from "@/lib/site";
+import { COUNTRIES, DEFAULT_COUNTRY, deliveryDays, getCountry, shippingCents } from "@/lib/shipping";
+
+const COUNTRY_KEY = "hmc-ship-country";
 
 export default function CartView() {
   const { ready, lines, subtotal, setQty, remove, items } = useCart();
   const [status, setStatus] = useState("idle");
   const [error, setError] = useState("");
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem(COUNTRY_KEY);
+    if (getCountry(saved)) setCountry(saved);
+  }, []);
+
+  function chooseCountry(code) {
+    setCountry(code);
+    window.localStorage.setItem(COUNTRY_KEY, code);
+  }
 
   if (!ready) return <p className="hint" style={{ paddingBottom: "var(--space-4xl)" }}>Loading your cart…</p>;
 
@@ -23,9 +37,9 @@ export default function CartView() {
     );
   }
 
-  const free = subtotal >= site.shipping.freeOverCents;
-  const shipping = free ? 0 : site.shipping.standardCents;
-  const toFree = site.shipping.freeOverCents - subtotal;
+  const shirts = lines.reduce((n, l) => n + l.qty, 0);
+  const shipping = shippingCents(country, shirts);
+  const days = deliveryDays(country);
 
   async function checkout() {
     setStatus("loading");
@@ -34,7 +48,7 @@ export default function CartView() {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({ items, country }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.url) throw new Error(data.error || "We couldn't start checkout. Please try again.");
@@ -73,8 +87,14 @@ export default function CartView() {
       <aside className="summary" aria-label="Order summary">
         <h2>Order summary</h2>
         <div className="summary__row"><span>Subtotal</span><span>{formatMoney(subtotal)}</span></div>
-        <div className="summary__row"><span>Shipping</span><span>{free ? "Free" : formatMoney(shipping)}</span></div>
-        {!free && <p className="hint">Add {formatMoney(toFree)} more for free shipping.</p>}
+        <label className="summary__field">
+          <span>Ship to</span>
+          <select value={country} onChange={(e) => chooseCountry(e.target.value)}>
+            {COUNTRIES.map((c) => <option key={c.code} value={c.code}>{c.name}</option>)}
+          </select>
+        </label>
+        <div className="summary__row"><span>Shipping</span><span>{formatMoney(shipping)}</span></div>
+        <p className="hint">Arrives in about {days.min}–{days.max} business days, including printing.</p>
         <div className="summary__row summary__row--total"><span>Total</span><span>{formatMoney(subtotal + shipping)}</span></div>
         <p className="hint">Taxes, if any, are calculated at checkout.</p>
         <button type="button" className="btn btn--block" onClick={checkout} disabled={status === "loading"} aria-busy={status === "loading"}>
