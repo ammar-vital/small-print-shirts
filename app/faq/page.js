@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import Link from "next/link";
 import { formatMoney } from "@/lib/products";
 import { ZONES, PRODUCTION_DAYS } from "@/lib/shipping";
@@ -49,7 +50,7 @@ export default function FaqPage() {
           </details>
         ))}
         <p style={{ marginTop: "var(--space-xl)" }}>
-          Something else? <Link href="/contact" className="link">Get in touch</Link>.
+          Something else? Email <a href={`mailto:${site.contactEmail}`} className="link">{site.contactEmail}</a>.
         </p>
       </div>
     </div>
