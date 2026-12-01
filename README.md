@@ -28,7 +28,7 @@ npm run dev
 ## Go-live checklist
 
 - [ ] **Prices:** set `priceCents` and `SIZE_SURCHARGE` in `lib/products.js` after checking Printful's cost for each size.
-- [x] **Shipping:** prices and countries in `lib/shipping.js` match Printful's standard rates (US, Canada, Australia, UK, EU, Switzerland, Norway, Türkiye).
+- [x] **Shipping:** prices and countries in `lib/shipping.js` match Printful's standard rates (US, Canada, Australia, UK, EU, Switzerland, Norway, Türkiye, Mexico, Philippines, Thailand, Bangladesh, Egypt).
 - [ ] **Stripe keys:** add `STRIPE_SECRET_KEY` in Vercel (test key first).
 - [ ] **Stripe webhook:** in the Stripe dashboard, add an endpoint at `https://<domain>/api/webhooks/stripe` for the `checkout.session.completed` and `checkout.session.async_payment_succeeded` events. Copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
 - [x] **Printful:** store connected, all sizes mapped in `lib/printful-variants.js`, `PRINTFUL_API_KEY` set in Vercel.
