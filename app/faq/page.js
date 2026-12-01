@@ -1,5 +1,4 @@
 import { site } from "@/lib/site";
-import Link from "next/link";
 import { formatMoney } from "@/lib/products";
 import { ZONES, PRODUCTION_DAYS } from "@/lib/shipping";
 
