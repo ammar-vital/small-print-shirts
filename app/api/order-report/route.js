@@ -78,7 +78,7 @@ export async function GET(req) {
 
   return Response.json({
     window: { hours, since: new Date(since * 1000).toISOString() },
-    stripeMode: key.startsWith("sk_live_") ? "live" : "test",
+    stripeMode: /^(sk|rk)_live_/.test(key) ? "live" : "test",
     totals: {
       orders: orders.length,
       shirts: sum((o) => o.shirts),
